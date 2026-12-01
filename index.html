@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forma 45</title>
+<meta name="theme-color" content="#1636d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forma 45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* VOICE: un allenatore diretto e incoraggiante, frasi brevi.
+   IDEA: la scheda d'allenamento appesa in palestra + il cronometro da bordo campo.
+   PICTURE: il cerchio del timer, grande, che si svuota durante ogni esercizio.
+   COLOUR and TYPE: blu cobalto pieno, corallo per lo sforzo, giallo per il recupero; caratteri di sistema iOS.
+   LAYOUT: barra blu in alto, contenuto in una colonna, schede fisse in basso come un'app nativa. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#11142a;--mut:#585d76;--card:#f4f4f2;--line:#e2e3e8;--blue:#1636d0;--coral:#ff5436;--sun:#ffc21f;--ok:#0f7a4c;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f22;--ink:#eef0fb;--mut:#a6abc6;--card:#161b38;--line:#2a3058;--blue:#2c4ae8;--ok:#3fd195}}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#11142a;--mut:#585d76;--card:#f4f4f2;--line:#e2e3e8;--blue:#1636d0;--ok:#0f7a4c}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0f22;--ink:#eef0fb;--mut:#a6abc6;--card:#161b38;--line:#2a3058;--blue:#2c4ae8;--ok:#3fd195}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--sab))}
+h1,h2,h3,.num,.big,.now{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.08;margin:0 0 6px;text-wrap:balance;font-weight:800}
+h3{font-size:19px;margin:0;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--blue);color:#fff;padding:calc(var(--sat) + 14px) max(5vw,16px) 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.top h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:10px 0 0;font-weight:800}
+.sec{padding:20px max(5vw,16px) 28px}
+.mut{color:var(--mut)}.small{font-size:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:600;min-height:46px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.blue{background:var(--blue)}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn:focus-visible,.seg button:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.exname:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 22px;margin:14px 0 18px}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--sab))}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);min-height:52px;cursor:pointer;padding:4px 0}
+.nav button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-selected=true]{color:var(--blue)}
+@media (prefers-color-scheme:dark){.nav button[aria-selected=true]{color:#8fa2ff}}
+.stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(18px,4vw,44px);background:var(--card);border-radius:22px;padding:clamp(16px,3vw,32px)}
+.ringbox{position:relative;aspect-ratio:1;max-width:320px;width:100%;margin:0 auto}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big{font-weight:800;font-size:clamp(52px,14vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.ring-bg{stroke:var(--line)}.ring{transition:stroke-dashoffset .3s linear}
+@media (prefers-reduced-motion:reduce){.ring{transition:none}}
+.block{margin:0 0 16px}
+.block h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.block h3 span{font-weight:500;font-size:14px;color:var(--mut)}
+.exl{list-style:none;margin:0;padding:0}
+.exl li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.exname{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block;width:100%}
+.exname b{font-weight:600;display:block}.exname .c{font-size:14px;color:var(--mut)}
+.exname .how{font-size:13px;color:var(--blue);font-weight:600}
+@media (prefers-color-scheme:dark){.exname .how{color:#8fa2ff}}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--line);white-space:nowrap}
+.tag.hot{background:var(--coral);color:#fff}
+.now{font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.08;margin:6px 0 8px}
+ol.steps{margin:0 0 12px;padding-left:22px}ol.steps li{margin-bottom:6px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.card{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,26px)}
+.kcal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 32px;align-items:center;margin:14px 0 18px}
+.macros{display:grid;gap:12px}
+.macros .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0 12px;flex-wrap:nowrap}
+.days button{flex:none}
+.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.meal{border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.meal .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.meal ul{margin:0;padding-left:18px;font-size:15px}
+.meal .mac{font-size:14px;color:var(--mut)}
+.meal .bt{margin-top:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 20px}
+.field label,.field legend{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field input[type=number],.field input[type=date],.field select,.field textarea,input[type=search]{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-size:16px}
+.field textarea{min-height:80px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:10px;padding:7px 11px;min-height:42px;font-weight:500;font-size:15px;cursor:pointer;background:var(--bg)}
+.checks label:has(input:checked){border-color:var(--ink)}
+.checks.no label:has(input:checked){border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--bg))}
+.checks.yes label:has(input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.switch{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-weight:500}
+.switch input{width:22px;height:22px;flex:none;margin-top:1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0 20px}
+.stat{background:var(--card);border-radius:18px;padding:16px}.stat .num{font-size:32px;font-weight:800;line-height:1.05}
+.stat .d{font-size:13px;font-weight:600}
+.up{color:var(--coral)}.down{color:var(--ok)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}td.r,th.r{text-align:right;white-space:nowrap}
+details>summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none;font-size:18px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:auto;margin-right:6px}
+details[open]>summary::after{transform:rotate(-135deg)}
+.fig{position:relative;height:240px;margin:10px 0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:22px;padding:0;width:min(640px,100% - 24px);max-height:min(88vh,900px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,8,25,.55)}
+.dlg{padding:20px 20px 24px;overflow:auto;max-height:min(88vh,900px)}
+.dlg .x{float:right;margin:-4px -4px 0 10px}
+.libitem{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;cursor:pointer}
+.libitem b{display:block;font-weight:600}
+.scroll{overflow-x:auto}
+.install{background:color-mix(in srgb,var(--sun) 22%,var(--bg));border-radius:16px;padding:14px 16px;margin-bottom:16px;font-size:15px}
+.aisle{margin-top:18px}.aisle h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.aisle h3 span{white-space:nowrap;font-size:14px;font-weight:500;color:var(--mut)}
+.shi{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:50px}
+.shi input{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+.shi .q{margin-left:auto;font-weight:600;white-space:nowrap;text-align:right;padding-left:8px}
+.shi .q small{display:block;font-weight:400;color:var(--mut)}
+.shi.done .n,.shi.done .q{text-decoration:line-through;color:var(--mut)}
+footer{font-size:13px;color:var(--mut);padding:0 max(5vw,16px) 20px}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}.ringbox{max-width:240px}.kcal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(min-width:900px){.nav{left:50%;right:auto;transform:translateX(-50%);width:640px;bottom:12px;border:1px solid var(--line);border-radius:20px;padding:6px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="7"/><circle cx="22" cy="22" r="17" fill="none" stroke="#ff5436" stroke-width="7" stroke-dasharray="107" stroke-dashoffset="27" stroke-linecap="round" transform="rotate(-90 22 22)"/></svg><b>Forma 45</b></div>
+  <h1 id="ttl">Allenamento</h1>
+</div></header>
+
+<main>
+<!-- ALLENAMENTO -->
+<section id="t-w" class="tab sec"><div class="wrap">
+  <div class="install" id="inst" hidden></div>
+  <p class="mut" id="w-sub" style="margin-top:0"></p>
+  <div class="ctrls">
+    <div><span class="lbl">Dove</span><div class="seg" id="s-loc"></div></div>
+    <div><span class="lbl">Durata massima</span><div class="seg" id="s-T"></div></div>
+    <div style="grid-column:1/-1"><span class="lbl">Obiettivo della sessione</span><div class="seg" id="s-focus"></div></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <p style="margin-top:16px"><button class="btn alt" id="libBtn">Tutti gli esercizi spiegati</button></p>
+</div></section>
+
+<!-- DIETA -->
+<section id="t-d" class="tab sec" hidden><div class="wrap">
+  <details class="card" id="needs">
+    <summary>Le mie esigenze alimentari</summary>
+    <p class="mut small" style="margin-top:0">Il piano si ricostruisce da solo quando cambi qualcosa qui.</p>
+    <form id="needsF">
+      <div class="grid2">
+        <div class="field"><label for="n-diet">Tipo di alimentazione</label><select id="n-diet" name="diet"><option value="omni">Onnivora</option><option value="pesc">Pescetariana</option><option value="veg">Vegetariana</option><option value="vegan">Vegana</option></select></div>
+        <div class="field"><label for="n-meals">Pasti al giorno</label><select id="n-meals" name="meals"><option value="3">3 (colazione, pranzo, cena)</option><option value="4">4 (con uno spuntino)</option><option value="5">5 (con due spuntini)</option></select></div>
+        <div class="field"><label for="n-kcal">Calorie indicate dal nutrizionista (facoltativo)</label><input type="number" id="n-kcal" name="kcal" min="1000" max="5000" step="10" placeholder="Calcolo automatico"></div>
+        <div class="field"><label for="n-pkg">Proteine per kg di peso</label><select id="n-pkg" name="pkg"><option value="">Automatico</option><option value="1.2">1,2 g</option><option value="1.4">1,4 g</option><option value="1.6">1,6 g</option><option value="1.8">1,8 g</option><option value="2">2,0 g</option><option value="2.2">2,2 g</option></select></div>
+      </div>
+      <fieldset class="field" style="margin-top:14px"><legend>Allergie e intolleranze</legend><div class="checks no" id="n-ex"></div></fieldset>
+      <fieldset class="field" style="margin-top:14px"><legend>Cibi che non ti piacciono (non li vedrai mai)</legend><div class="checks no" id="n-dis"></div></fieldset>
+      <fieldset class="field" style="margin-top:14px"><legend>Cibi che preferisci (li vedrai più spesso)</legend><div class="checks yes" id="n-fav"></div></fieldset>
+      <fieldset class="field" style="margin-top:14px"><legend>Giorni in cui ti alleni (+150 kcal, soprattutto carboidrati)</legend><div class="checks yes" id="n-train"></div></fieldset>
+      <label class="switch"><input type="checkbox" name="quick" id="n-quick"> Solo ricette veloci, pronte in meno di 15 minuti</label>
+      <label class="switch"><input type="checkbox" name="out" id="n-out"> Pranzo fuori casa: proponi piatti da portare in un contenitore</label>
+      <div class="field"><label for="n-note">Note personali (orari, cosa ti ha detto il medico, ecc.)</label><textarea id="n-note" name="note"></textarea></div>
+    </form>
+  </details>
+  <div class="kcal card" id="kcal"></div>
+  <div class="row" style="justify-content:space-between">
+    <div class="days" id="days"></div>
+    <div class="row"><button class="btn sm alt" id="copyDay">Copia giorno</button><button class="btn sm" id="newPlan">Nuova settimana</button></div>
+  </div>
+  <div class="meals" id="meals"></div>
+  <p style="margin-top:22px"><button class="btn blue" id="goShop">Fai la lista della spesa</button></p>
+</div></section>
+
+<!-- SPESA -->
+<section id="t-s" class="tab sec" hidden><div class="wrap">
+  <p class="mut" style="margin-top:0">Segna i giorni per cui fai la spesa: la lista contiene solo quello che serve per i pasti di quei giorni, già sommato e diviso per reparto del supermercato.</p>
+  <div class="card">
+    <span class="lbl">Per quali giorni fai la spesa?</span>
+    <div class="checks yes" id="sh-days"></div>
+    <div class="row" style="margin-top:12px;gap:6px" id="sh-pre"></div>
+  </div>
+  <div class="row" style="justify-content:space-between;margin:20px 0 4px">
+    <div><b id="sh-sum" style="font-size:18px"></b><div class="small mut" id="sh-sub"></div></div>
+    <div class="row"><button class="btn sm alt" id="sh-reset">Togli le spunte</button><button class="btn sm" id="sh-share">Condividi lista</button></div>
+  </div>
+  <div id="sh-list"></div>
+</div></section>
+
+<!-- MISURE -->
+<section id="t-m" class="tab sec" hidden><div class="wrap">
+  <div class="stats" id="mstats"></div>
+  <div class="card">
+    <h3 style="margin-bottom:4px">Andamento</h3>
+    <div class="seg" id="mkey" style="margin-top:8px"></div>
+    <div class="fig"><svg id="mchart" role="img" aria-label="Grafico delle misure nel tempo"></svg></div>
+  </div>
+  <details class="card" id="maddBox" style="margin-top:16px" open>
+    <summary>Registra peso e misure</summary>
+    <form id="mform">
+      <div class="grid2">
+        <div class="field"><label for="m-d">Data</label><input type="date" id="m-d" name="d" required></div>
+        <div class="field"><label for="m-wt">Peso (kg)</label><input type="number" id="m-wt" name="wt" step="0.1" min="30" max="300" inputmode="decimal"></div>
+        <div class="field"><label for="m-waist">Vita, all'ombelico (cm)</label><input type="number" id="m-waist" name="waist" step="0.5" min="40" max="200" inputmode="decimal"></div>
+        <div class="field"><label for="m-hip">Fianchi, punto più largo (cm)</label><input type="number" id="m-hip" name="hip" step="0.5" min="50" max="200" inputmode="decimal"></div>
+        <div class="field"><label for="m-chest">Petto (cm)</label><input type="number" id="m-chest" name="chest" step="0.5" min="50" max="200" inputmode="decimal"></div>
+        <div class="field"><label for="m-arm">Braccio contratto (cm)</label><input type="number" id="m-arm" name="arm" step="0.5" min="15" max="70" inputmode="decimal"></div>
+        <div class="field"><label for="m-thigh">Coscia (cm)</label><input type="number" id="m-thigh" name="thigh" step="0.5" min="30" max="100" inputmode="decimal"></div>
+        <div class="field"><label for="m-bf">Massa grassa, se la misuri (%)</label><input type="number" id="m-bf" name="bf" step="0.1" min="3" max="60" inputmode="decimal"></div>
+      </div>
+      <p class="small mut">Consiglio: misurati sempre la mattina, a digiuno, dopo il bagno, una volta a settimana. Puoi lasciare vuoti i campi che non misuri.</p>
+      <button class="btn" type="submit">Salva misurazione</button>
+    </form>
+  </details>
+  <h3 style="margin:22px 0 6px">Tutte le misurazioni</h3>
+  <div class="scroll"><table class="stack" id="mtable"></table></div>
+</div></section>
+
+<!-- STORICO -->
+<section id="t-h" class="tab sec" hidden><div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="scroll"><table class="stack" id="hist"></table></div>
+  <p><button class="btn sm alt" id="clearH">Cancella storico</button></p>
+</div></section>
+
+<!-- PROFILO -->
+<section id="t-p" class="tab sec" hidden><div class="wrap">
+  <p class="mut" style="margin-top:0">Serve per calcolare le calorie e scegliere esercizi adatti. Le modifiche si salvano da sole.</p>
+  <form class="grid2" id="prof">
+    <div class="field"><label for="f-sx">Sesso</label><select id="f-sx" name="sx"><option value="M">Uomo</option><option value="F">Donna</option></select></div>
+    <div class="field"><label for="f-age">Età (anni)</label><input type="number" id="f-age" name="age" min="14" max="90" inputmode="numeric"></div>
+    <div class="field"><label for="f-wt">Peso (kg)</label><input type="number" id="f-wt" name="wt" min="35" max="250" step="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="f-ht">Altezza (cm)</label><input type="number" id="f-ht" name="ht" min="130" max="220" inputmode="numeric"></div>
+    <div class="field"><label for="f-act">Attività nella giornata</label><select id="f-act" name="act">
+      <option value="1.2">Sedentaria (ufficio, poco movimento)</option><option value="1.375">Leggera (2–3 allenamenti a settimana)</option>
+      <option value="1.55">Moderata (4–5 allenamenti)</option><option value="1.725">Alta (lavoro fisico o sport quotidiano)</option></select></div>
+    <div class="field"><label for="f-goal">Obiettivo</label><select id="f-goal" name="goal">
+      <option value="cut">Dimagrire</option><option value="tono">Tonificare (leggero deficit)</option><option value="mant">Mantenere il peso</option><option value="massa">Aumentare massa muscolare</option></select></div>
+    <div class="field"><label for="f-lvl">Livello di allenamento</label><select id="f-lvl" name="lvl">
+      <option value="1">Principiante</option><option value="2">Intermedio</option><option value="3">Avanzato</option></select></div>
+    <fieldset class="field" style="grid-column:1/-1"><legend>Attrezzi che hai a disposizione</legend><div class="checks" id="f-eq"></div></fieldset>
+  </form>
+  <div class="card" style="margin-top:22px">
+    <h3>Backup dei tuoi dati</h3>
+    <p class="mut small">I dati restano solo su questo iPhone. Fai un backup ogni tanto: se cambi telefono o cancelli l'app, potrai ripristinarli.</p>
+    <div class="row"><button class="btn sm blue" id="expB">Esporta backup</button><label class="btn sm alt" style="display:inline-flex;align-items:center">Ripristina backup<input type="file" id="impB" accept="application/json,.json" hidden></label></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Indicazioni generali di benessere: non sostituiscono il parere di un medico o di un nutrizionista. Se hai patologie, sei in gravidanza o senti dolore durante un esercizio, fermati e consulta un professionista.</div></footer>
+
+<nav class="nav" role="tablist" aria-label="Sezioni">
+  <button data-t="w" role="tab"><svg viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>Allena</button>
+  <button data-t="d" role="tab"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 21V3c-2.5 1-3.5 4-3.5 7h3.5"/></svg>Dieta</button>
+  <button data-t="s" role="tab"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>Spesa</button>
+  <button data-t="m" role="tab"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg>Misure</button>
+  <button data-t="h" role="tab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Storico</button>
+  <button data-t="p" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profilo</button>
+</nav>
+
+<dialog id="exDlg"><div class="dlg" id="exBody"></div></dialog>
+<dialog id="libDlg"><div class="dlg"><button class="btn sm alt x" data-close>Chiudi</button><h3 style="font-size:24px">Esercizi</h3>
+  <input type="search" id="libQ" placeholder="Cerca un esercizio o un muscolo" style="margin:12px 0" aria-label="Cerca esercizio"><div id="libList"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
